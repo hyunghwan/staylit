@@ -44,12 +44,9 @@ enum KeepAwakeTests {
         subject.toggle()
         expect(subject.isOn && subject.failure == .release(kIOReturnError), "failed release stays on")
 
-        for korean in [true, false] {
-            let strings = Strings(korean: korean)
-            let failed = strings.state(isOn: false, failure: .create(kIOReturnError))
-            expect(failed.contains("0xe00002bc"), "error code is shown")
-            expect(failed != strings.state(isOn: false, failure: nil), "error differs from plain off")
-        }
+        let failed = Strings.state(isOn: false, failure: .create(kIOReturnError))
+        expect(failed.contains("0xe00002bc"), "error code is shown")
+        expect(failed != Strings.state(isOn: false, failure: nil), "error differs from plain off")
         print("All tests passed")
     }
 }

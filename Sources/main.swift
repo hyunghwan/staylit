@@ -3,7 +3,6 @@ import ServiceManagement
 
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let keepAwake = KeepAwake()
-    private let strings = Strings.system
     private let menu = NSMenu()
     private let stateItem = NSMenuItem()
     private let toggleItem = NSMenuItem()
@@ -21,13 +20,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         menu.autoenablesItems = false
         stateItem.isEnabled = false
-        toggleItem.title = strings.toggle
+        toggleItem.title = Strings.toggle
         toggleItem.action = #selector(toggle)
         toggleItem.target = self
         loginItem.action = #selector(toggleLaunchAtLogin)
         loginItem.target = self
         menu.delegate = self
-        let quit = NSMenuItem(title: strings.quit, action: #selector(NSApplication.terminate(_:)),
+        let quit = NSMenuItem(title: Strings.quit, action: #selector(NSApplication.terminate(_:)),
                               keyEquivalent: "q")
         menu.items = [stateItem, .separator(), toggleItem, .separator(), loginItem, .separator(), quit]
 
@@ -43,12 +42,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let status = SMAppService.mainApp.status
         loginItem.state = .off
         if status == .requiresApproval {
-            loginItem.title = strings.approveLaunchAtLogin
+            loginItem.title = Strings.approveLaunchAtLogin
             loginItem.state = .mixed
         } else if loginFailure == status {
-            loginItem.title = strings.launchAtLoginFailed
+            loginItem.title = Strings.launchAtLoginFailed
         } else {
-            loginItem.title = strings.launchAtLogin
+            loginItem.title = Strings.launchAtLogin
             loginItem.state = status == .enabled ? .on : .off
         }
     }
@@ -100,7 +99,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     private func update() {
-        let state = strings.state(isOn: keepAwake.isOn, failure: keepAwake.failure)
+        let state = Strings.state(isOn: keepAwake.isOn, failure: keepAwake.failure)
         stateItem.title = state
         toggleItem.state = keepAwake.isOn ? .on : .off
 
