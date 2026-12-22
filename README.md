@@ -46,6 +46,10 @@ StayLit only prevents *idle* display sleep. These still apply:
 
 The screen saver and automatic lock follow from the display not idling. This has not been verified by waiting out an idle timeout.
 
+## License
+
+[MIT](LICENSE) © 2026 sqncs studio LLC
+
 ---
 
 ## 한국어
@@ -91,3 +95,7 @@ StayLit은 *유휴 상태*로 화면이 꺼지는 것만 막습니다. 다음은
 - 기기 관리(MDM) 프로파일의 정책에 따른 잠금
 
 화면 보호기와 자동 잠금이 시작되지 않는 것은 화면이 유휴 상태로 꺼지지 않는 데 따른 것이며, 실제 유휴 시간이 지날 때까지 기다려 확인하지는 않았습니다.
+
+### 라이선스
+
+[MIT](LICENSE) © 2026 sqncs studio LLC
